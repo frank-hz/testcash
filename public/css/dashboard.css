@@ -1,0 +1,374 @@
+/* Dashboard */
+
+/* =========================================================
+   Replicant — módulo Dashboard (adicional)
+   Solo clases nuevas; no modifica ningún componente existente.
+   Pegar al final de replicant.css o cargar después de él.
+
+   Estructura (el orden de los hijos es importante):
+   .rp-dash
+     input.rp-dash-toggle     ← controla el menú en móvil (sin JS)
+     label.rp-dash-backdrop
+     aside.rp-dash-sidebar
+     div.rp-dash-main
+       header.rp-dash-topbar
+       main.rp-dash-content
+
+   Desktop (≥992px): sidebar fijo a la izquierda.
+   Tablet/móvil:     sidebar como menú deslizable.
+   ========================================================= */
+/* ---------- Layout ---------- */
+.rp-dash {
+  --rp-dash-sidebar: 248px;
+  display: grid;
+  grid-template-columns: var(--rp-dash-sidebar) minmax(0, 1fr);
+  min-height: 100vh;
+  color: var(--rp-text);
+  background: var(--rp-bg);
+  font-family: var(--rp-font);
+}
+
+.rp-dash-toggle {
+  position: absolute;
+  width: 0;
+  height: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.rp-dash-backdrop {
+  display: none;
+}
+
+/* ---------- Sidebar ---------- */
+.rp-dash-sidebar {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  height: 100vh;
+  padding: 16px 12px;
+  overflow-y: auto;
+  background: var(--rp-surface);
+  border-right: 1px solid var(--rp-border);
+}
+
+.rp-dash-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px 20px;
+  font-size: var(--rp-text-lg);
+  font-weight: 600;
+  color: var(--rp-text);
+  text-decoration: none;
+}
+
+.rp-dash-brand b {
+  color: var(--rp-primary);
+  font-weight: inherit;
+}
+
+.rp-dash-section {
+  padding: 16px 12px 6px;
+  font-size: .72rem;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--rp-text-subtle);
+}
+
+.rp-dash-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rp-dash-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  font-weight: 500;
+  color: var(--rp-text-muted);
+  text-decoration: none;
+  border-radius: var(--rp-radius);
+  transition: background var(--rp-ease), color var(--rp-ease);
+}
+
+.rp-dash-link:hover {
+  background: var(--rp-primary-soft);
+  color: var(--rp-primary);
+}
+
+.rp-dash-link:focus-visible {
+  outline: none;
+  box-shadow: var(--rp-focus);
+}
+
+.rp-dash-link.is-active,
+.rp-dash-link[aria-current="page"] {
+  background: var(--rp-primary-soft);
+  color: var(--rp-primary);
+}
+
+.rp-dash-link>i {
+  font-size: 1.25rem;
+}
+
+.rp-dash-user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: auto;
+  padding: 12px;
+  border-top: 1px solid var(--rp-border);
+}
+
+.rp-dash-user small {
+  display: block;
+  color: var(--rp-text-muted);
+}
+
+/* ---------- Main ---------- */
+.rp-dash-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.rp-dash-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  background: color-mix(in srgb, var(--rp-surface) 88%, transparent);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--rp-border);
+}
+
+.rp-dash-topbar .rp-search {
+  flex: 1;
+  max-width: 420px;
+}
+
+.rp-dash-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.rp-dash-menu {
+  display: none;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+  background: var(--rp-surface);
+  border: 1px solid var(--rp-border);
+  border-radius: var(--rp-radius);
+}
+
+.rp-dash-toggle:focus-visible~.rp-dash-main .rp-dash-menu {
+  box-shadow: var(--rp-focus);
+}
+
+.rp-dash-content {
+  width: 100%;
+  max-width: 1400px;
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 16px;
+}
+
+.rp-dash-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.rp-dash-title {
+  margin: 0;
+  font-size: 1.4rem;
+  font-weight: 600;
+}
+
+.rp-dash-title small {
+  display: block;
+  font-size: var(--rp-text-sm);
+  font-weight: 400;
+  color: var(--rp-text-muted);
+}
+
+@media (min-width: 768px) {
+  .rp-dash-content {
+    padding: 24px;
+  }
+
+  .rp-dash-topbar {
+    padding-inline: 24px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .rp-dash-content {
+    padding: 32px;
+  }
+
+  .rp-dash-topbar {
+    padding-inline: 32px;
+  }
+}
+
+/* ---------- Móvil / tablet: sidebar deslizable ---------- */
+@media (max-width: 991px) {
+  .rp-dash {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .rp-dash-menu {
+    display: grid;
+  }
+
+  .rp-dash-sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 60;
+    width: min(280px, 85vw);
+    transform: translateX(-100%);
+    visibility: hidden;
+    transition: transform .25s ease, visibility 0s linear .25s;
+  }
+
+  .rp-dash-toggle:checked~.rp-dash-sidebar {
+    transform: none;
+    visibility: visible;
+    box-shadow: var(--rp-shadow-lg);
+    transition-delay: 0s;
+  }
+
+  .rp-dash-toggle:checked~.rp-dash-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    background: rgba(20, 28, 50, .5);
+  }
+}
+
+/* ---------- Tarjeta de métrica ---------- */
+.rp-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.rp-stat-label {
+  font-size: var(--rp-text-sm);
+  color: var(--rp-text-muted);
+}
+
+.rp-stat-value {
+  font-size: 1.7rem;
+  font-weight: 600;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+.rp-stat-delta {
+  font-size: var(--rp-text-sm);
+  font-weight: 500;
+}
+
+.rp-stat-delta span {
+  font-weight: 400;
+  color: var(--rp-text-muted);
+}
+
+.rp-stat-up {
+  color: var(--rp-success);
+}
+
+.rp-stat-down {
+  color: var(--rp-danger);
+}
+
+/* ---------- Gráfico de barras (solo CSS) ----------
+   <div class="rp-bars"><span style="--h:60%" data-label="Lun"></span>…</div> */
+.rp-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  height: 200px;
+  margin-bottom: 28px;
+  border-bottom: 1px solid var(--rp-border);
+}
+
+.rp-bars>span {
+  position: relative;
+  flex: 1;
+  height: var(--h, 50%);
+  background: var(--rp-primary-soft);
+  border-radius: var(--rp-radius-sm) var(--rp-radius-sm) 0 0;
+  transition: background var(--rp-ease);
+}
+
+.rp-bars>span:hover,
+.rp-bars>span.is-active {
+  background: var(--rp-primary);
+}
+
+.rp-bars>span::after {
+  content: attr(data-label);
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  margin-top: 8px;
+  transform: translateX(-50%);
+  font-size: .75rem;
+  color: var(--rp-text-muted);
+}
+
+/* ---------- Medidor (etiqueta + progress) ---------- */
+.rp-meter {
+  display: grid;
+  gap: 6px;
+}
+
+.rp-meter-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--rp-text-sm);
+}
+
+.rp-meter-head span {
+  color: var(--rp-text-muted);
+}
+
+/* ---------- Avatar ---------- */
+.rp-avatar {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  font-size: var(--rp-text-sm);
+  font-weight: 600;
+  color: var(--rp-primary);
+  background: var(--rp-primary-soft);
+  border-radius: 50%;
+}
